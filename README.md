@@ -1,40 +1,57 @@
+<div align="center">
+
 # 🚗 Bird's-Eye View (BEV) Traffic Monitor & Speed Estimator
+### Real-Time ITS Computer Vision & Homography Mapping Pipeline
 
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-00FFFF?style=for-the-badge&logo=yolo&logoColor=black)](https://github.com/ultralytics/ultralytics)
+[![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
+<br/>
 
-
-An Intelligent Transportation Systems (ITS) Computer Vision pipeline that transforms standard CCTV perspective footage into a calibrated **Top-Down (Bird's-Eye View)** coordinate space to track multi-class vehicles and estimate real-world instantaneous speeds ($km/h$) using **YOLOv8**, **ByteTrack**, and **Homography Geometric Transformations**.
-
----
-
-## 📌 Key Features
-- **Object Detection & Multi-Object Tracking:** Utilizes YOLOv8 for robust vehicle detection paired with ByteTrack for consistent ID association.
-- **Homography Perspective Transformation:** Mathematically maps 2D camera pixel coordinates $(u, v)$ to real-world metric coordinates $(X, Y)$ on the road plane.
-- **Real-Time Speed Estimation:** Computes vehicle displacement vectors across consecutive frame intervals to derive instantaneous metric velocity ($km/h$).
-- **Dual-View Split Screen:** Real-time synchronized dashboard showing the annotated roadway alongside a top-down spatial mini-map.
+> **An end-to-end Intelligent Transportation Systems (ITS) pipeline that bridges deep learning object tracking with planar projective geometry, transforming 2D roadway CCTV perspective into calibrated metric bird's-eye trajectories.**
 
 ---
 
-## 📐 Mathematical Formulation
+### 🎬 Live Demo
 
-### 1. Homography Mapping
-Given 4 calibrated ground control points on the roadway, the transformation matrix $H$ maps image plane coordinates to the metric ground plane:
-
-$$\begin{bmatrix} x' \\ y' \\ 1 \end{bmatrix} = \mathbf{H} \begin{bmatrix} u \\ v \\ 1 \end{bmatrix}$$
-
-### 2. Metric Speed Calculation
-Speed is derived from metric displacement $\Delta d$ across a sliding window of time $\Delta t$:
-
-$$v = \frac{\|\mathbf{p}_t - \mathbf{p}_{t-\Delta t}\|_2}{\Delta t} \times 3.6 \quad [\text{km/h}]$$
+<!-- ویدیوی خروجی را اینجا درگ اند دراپ کن -->
 
 ---
 
-## 🚀 Getting Started
+</div>
 
-### 1. Clone & Setup
-```bash
-git clone [https://github.com/](https://github.com/)<YOUR_USERNAME>/bev-traffic-tracker.git
-cd bev-traffic-tracker
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
+## 📌 Overview
+
+Estimating real-world vehicular dynamics from mono-camera setups is challenging due to perspective distortion. This project introduces a modular computer vision framework that:
+1. Detects and tracks multi-class traffic participants (`cars`, `trucks`, `buses`, `motorcycles`).
+2. Applies a **4-point planar Homography transformation matrix ($\mathbf{H}$)** to map image pixel coordinates $(u, v)$ to metric ground plane coordinates $(X, Y)$.
+3. Computes instantaneous velocities ($km/h$) using a dynamic temporal sliding window.
+4. Synthesizes a real-time **Dual-View Dashboard** (Camera View + Top-Down Radar mini-map).
+
+---
+
+## 🏗️ System Architecture
+
+```text
+[ Raw CCTV Stream ] 
+        │
+        ▼
+[ YOLOv8 Object Detector ] ────► [ Bounding Boxes & Classes ]
+        │
+        ▼
+[ ByteTrack Multi-Object Tracker ] ────► [ Persistent Vehicle IDs ]
+        │
+        ▼
+[ Ground Contact Extractor (Bottom-Center Anchor) ]
+        │
+        ▼
+[ Planar Homography Warper (H-Matrix) ] ────► [ Metric Space (X, Y) ]
+        │
+        ├────────────────────────┬────────────────────────┐
+        ▼                        ▼                        ▼
+[ Trajectory Buffer ]    [ Speed Calculation ]    [ BEV Radar Renderer ]
+                                 │
+                                 ▼
+                     [ Real-Time Split-Screen MP4 ]
