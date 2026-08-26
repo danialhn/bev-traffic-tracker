@@ -1,15 +1,5 @@
 
 
-https://github.com/user-attachments/assets/db8c1536-cfc0-4a5a-84f6-1e11e8281532
-
-
-
-https://github.com/user-attachments/assets/bc574813-8ce9-45cb-bcf6-5ffb0e2285fa
-
-
-
-https://github.com/user-attachments/assets/754f40e3-c17d-4795-bde2-9b8ea2723333
-
 <div align="center">
 
 # 🚗 Bird's-Eye View (BEV) Traffic Monitor & Speed Estimator
@@ -28,8 +18,7 @@ https://github.com/user-attachments/assets/754f40e3-c17d-4795-bde2-9b8ea2723333
 
 ### 🎬 Live Demo
 
-<!-- ویدیوی خروجی را اینجا درگ اند دراپ کن -->
-
+](https://github.com/user-attachments/assets/db8c1536-cfc0-4a5a-84f6-1e11e8281532)
 ---
 
 </div>
