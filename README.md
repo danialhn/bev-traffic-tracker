@@ -18,7 +18,11 @@
 
 ### 🎬 Live Demo
 
-](https://github.com/user-attachments/assets/db8c1536-cfc0-4a5a-84f6-1e11e8281532)
+
+
+https://github.com/user-attachments/assets/18e45d62-e49a-415f-bddd-34f2d1112538
+
+
 ---
 
 </div>
